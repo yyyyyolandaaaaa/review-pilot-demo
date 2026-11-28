@@ -15,7 +15,7 @@
   const uniqueEntries = () => data.examples.filter((entry, index, all) => all.findIndex(other => other.record.record_id === entry.record.record_id) === index);
   const sourceRulesFor = entry => [...new Set(data.examples.filter(other => other.record.record_id === entry.record.record_id).map(other => other.source_rule || data.pool.source_rule))];
   const state = { index: 0, filter: '', search: '', group: isPool ? 'POOL' : 'R01', openRule: isPool ? 'POOL' : 'R01', source: 'paper', anchor: 'claim', page: null, zoom: 100 };
-  const browseRules = entry => isPool ? ['POOL'] : (entry.selection.browse_rules || [entry.selection.primary_rule]);
+  const browseRules = entry => [isPool ? 'POOL' : entry.selection.primary_rule];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[x]);
   const icon = name => `<i data-lucide="${name}"></i>`;
   const current = () => data.examples[state.index];
