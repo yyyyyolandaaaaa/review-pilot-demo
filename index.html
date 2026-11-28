@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Claim-Evidence Benchmark</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/lucide.min.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><i data-lucide="scan-text"></i><h1>Claim–Evidence Benchmark</h1></div>
+    <div class="navigation"><span id="position"></span><button id="previous" class="icon" title="Previous case" aria-label="Previous case"><i data-lucide="chevron-left"></i></button><button id="next" class="icon" title="Next case" aria-label="Next case"><i data-lucide="chevron-right"></i></button></div>
+  </header>
+  <div id="error" role="alert" hidden></div>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Examples">
+      <div class="filter-heading"><h2>Rules &amp; examples</h2><span id="resultCount"></span></div>
+      <label class="search"><i data-lucide="search"></i><input id="search" type="search" placeholder="Search paper or quote" aria-label="Search examples"></label>
+      <select id="ruleFilter" aria-label="Filter by rule"><option value="">All rules</option></select>
+      <div class="review-tools"><span id="reviewProgress"></span><button id="importReviews" class="icon" title="Import secondary reviews JSONL" aria-label="Import secondary reviews"><i data-lucide="upload"></i></button><button id="exportReviews" class="icon" title="Export secondary reviews JSONL" aria-label="Export secondary reviews"><i data-lucide="download"></i></button><input id="reviewImportFile" type="file" accept=".jsonl,application/json" hidden></div>
+      <p id="syncStatus" class="sync-status" role="status" hidden></p>
+      <a id="curationPoolLink" class="source-button" href="curation/index.html" hidden>进入待精审池</a>
+      <nav id="caseList"></nav>
+    </aside>
+    <main id="record" tabindex="-1"></main>
+    <section class="source" aria-label="Source document">
+      <div class="source-head">
+        <div class="tabs" role="tablist" aria-label="Source type"><button id="paperTab" role="tab" aria-selected="true">Paper</button><button id="reviewTab" role="tab" aria-selected="false">Review</button></div>
+        <a id="sourceExternal" target="_blank" rel="noopener noreferrer" class="icon" title="Open original PDF" aria-label="Open original PDF"><i data-lucide="external-link"></i></a>
+      </div>
+      <div id="paperTools" class="paper-tools"><select id="pageSelect" aria-label="Paper page"></select><span class="spacer"></span><button id="zoomOut" class="icon" title="Zoom out" aria-label="Zoom out"><i data-lucide="minus"></i></button><output id="zoomLabel">100%</output><button id="zoomIn" class="icon" title="Zoom in" aria-label="Zoom in"><i data-lucide="plus"></i></button></div>
+      <div class="source-caption" id="sourceCaption"></div>
+      <div id="paperViewport" class="paper-viewport"><div id="pageCanvas" class="page-canvas"><img id="pageImage" alt="Original paper page"><div id="highlights" aria-label="Highlighted paper anchor"></div></div></div>
+      <div id="reviewContext" class="review-context" hidden></div>
+    </section>
+  </div>
+</body>
+</html>
